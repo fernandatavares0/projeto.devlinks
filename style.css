@@ -1,0 +1,186 @@
+* {
+  margin: 0; /*remove a margem padrao do navegador*/
+  padding: 0px; /*remove o padding padrao do navegador*/
+  box-sizing: border-box; /*inclui a borda e o padding no tamanho do elemento*/
+}
+
+/*variaveis css -> html*/
+:root { 
+  --text-color: white;
+  --bg-url: url(./assets/bg-mobile.jpg);
+  --stroke-color: rgba(255, 255, 255, 0.5);
+  --surface-color: rgba(255, 255, 255, 0.1);
+  --surface-color-hover: rgba(255, 255, 255, 0.05);
+  --highlight-color-social: rgba(216, 161, 230, 0.1);
+  --switch-bg-url: url(./assets/lua.svg);
+}
+
+.light {
+  --text-color: black;
+  --bg-url: url(./assets/bg-mobile-light.jpg);
+  --stroke-color: rgba(0, 0, 0, 0.5);
+  --surface-color: rgba(0, 0, 0, 0.1);
+  --surface-color-hover: rgba(0, 0, 0, 0.05);
+  --highlight-color-social: rgba(0, 0, 0, 0.1);
+  --switch-bg-url: url(./assets/sol.svg);
+}
+
+body {
+  /*
+  background-image: url(./assets/bg-mobile.jpg);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: cover;  /*ajusta no tamanho do dispositivo*/
+
+  /*background: color - image - no-repeat - top center - size;*/
+
+  background: var(--bg-url) no-repeat top center/cover;
+
+}
+
+
+
+body * /*seletor universal (todos os elementos dentro do body)*/ {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-color);
+}
+
+/* fonte do rotapé (by feeemeneses)*/
+.texto-especial {
+  font-family: 'Agrave Pro', sans-serif;
+}
+
+.texto-especial a {
+  font-family: inherit;
+}
+
+#container { /*elemento em block*/  /*borda: (border: 1px solid red)*/
+  width: 360px; /*lagura*/
+  margin: 56px auto 0px auto; /*top, right, bottom e left juntos*/
+  padding: 0 24px;
+}
+
+/* profile */
+#profile { 
+  text-align: center; /*centraliza o conteudo do container*/
+  padding: 24px;
+}
+#profile img { /*elemento em inline nao aceita so margin auto (necessario colocar display block)*/
+  width: 112px;
+}
+
+#profile p {
+  font-weight: 500;
+  line-height: 24px;
+  margin-top: 8px;
+}
+
+#profile ion-icon {
+  display: block;
+  margin: 8px auto 0 auto;
+}
+
+/* switch */
+#switch {
+  position: relative; /*posicionamento relativo em relacao ao pai (container)*/
+  width: 64px;
+
+  margin: 4px auto; /*centraliza o switch*/
+}
+
+#switch button {
+  width: 30px;
+  height: 30px;
+  background: white var(--switch-bg-url) no-repeat center;
+  border: 0;
+  border-radius: 50%;
+
+  position: absolute /*posicionamento absoluto em relacao ao pai (span), libera o z-index*/;
+  top: 50%; /*posiciona o botao no meio do span*/
+  left: 0; /*posiciona o botao no canto esquerdo do span*/
+  z-index: 1; /*coloca o botao acima do span*/
+  transform: translateY(-50%); /*centraliza o botao verticalmente*/
+}
+
+.light #switch button {
+  right: 0;
+  left: initial; /*reseta o left para o valor inicial*/
+}
+
+#switch span {
+  display: block;  /* em inline um ao lado do outro, block um embaixo do outro*/
+  width: 64px;
+  height: 24px;
+  background: var(--surface-color);
+  border: 1px solid var(--stroke-color);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  border-radius: 9999px;
+}
+
+/* links */
+ul {
+  list-style: none; /*estilo da lista: nenhum*/
+
+  display: flex;
+  flex-direction: column; /*alinha os elementos em coluna, e o "row" alinha em linha horizontal*/
+  gap: 16px;
+
+  padding: 24px 0;
+}
+
+ul li a {
+  display: flex; 
+  align-items: center;
+  justify-content: center; 
+
+  padding: 16px 24px;
+  
+  background: var(--surface-color);
+  border: 1px solid var(--stroke-color);
+  border-radius: 8px; /*arrendondamento nas bordas*/
+
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  text-decoration: none; /*usar "underline" para colocar em negrito*/
+  font-weight: 500;
+
+  transition: background 0.2s
+}
+
+/* pseudo-selector - bordas das caixas */
+ul li a:hover {
+  background: var(--surface-color-hover);
+  border: 1px solid var(--text-color);
+}
+
+/*ícones social links*/
+#social-links {
+  display: flex;
+  justify-content: center;
+
+  padding: 24px 0;
+
+  font-size: 24px; 
+}
+
+#social-links a {
+  display: flex; 
+  align-items: center;
+  justify-content: center; 
+  padding: 16px;
+
+  transition: background 0.2s;
+  border-radius: 50%;
+}
+
+#social-links a:hover {
+  background: var(--highlight-color-social);
+}
+
+footer {
+  padding: 30px 0;
+  text-align: center;
+  font-size: 14px;
+}
