@@ -39,7 +39,6 @@ body {
 }
 
 
-
 body * /*seletor universal (todos os elementos dentro do body)*/ {
   font-family: 'Inter', sans-serif;
   color: var(--text-color);
@@ -55,7 +54,8 @@ body * /*seletor universal (todos os elementos dentro do body)*/ {
 }
 
 #container { /*elemento em block*/  /*borda: (border: 1px solid red)*/
-  width: 360px; /*lagura*/
+  width: 100%; /*lagura*/
+  max-width: 588px; /*largura maxima*/
   margin: 56px auto 0px auto; /*top, right, bottom e left juntos*/
   padding: 0 24px;
 }
