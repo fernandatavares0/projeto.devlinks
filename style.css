@@ -101,12 +101,17 @@ body * /*seletor universal (todos os elementos dentro do body)*/ {
   left: 0; /*posiciona o botao no canto esquerdo do span*/
   z-index: 1; /*coloca o botao acima do span*/
   transform: translateY(-50%); /*centraliza o botao verticalmente*/
+
+  animation: slide-back 0.3s; /*animação do botao para a esquerda*/
 }
 
 .light #switch button {
-  right: 0;
-  left: initial; /*reseta o left para o valor inicial*/
-}
+  animation: slide-in 0.3s forwards; /*animação do botao para a direita*/
+  }
+
+  #switch button:hover {
+    outline: 8px solid var(--highlight-color-social); /*contorno do botao ao passar o mouse*/
+  }
 
 #switch span {
   display: block;  /* em inline um ao lado do outro, block um embaixo do outro*/
@@ -194,5 +199,24 @@ footer {
 
   .light {
     --bg-url: url(./assets/bg-desktop-light.jpg);
+  }
+}
+
+/* animation button */
+@keyframes slide-in {
+  from {
+    left: 0;
+  }
+  to {
+    left: 50%;
+  }
+}
+
+@keyframes slide-back {
+  from {
+   left: 50%;
+  }
+  to {
+    left: 0%;
   }
 }
