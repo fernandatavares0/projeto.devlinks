@@ -45,6 +45,31 @@ body * /*seletor universal (todos os elementos dentro do body)*/ {
   color: var(--text-color);
 }
 
+#music-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--stroke-color);
+  border-radius: 50%;
+  background: var(--surface-color);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+#music-toggle:hover {
+  background: var(--surface-color-hover);
+}
+
+#music-toggle ion-icon {
+  font-size: 20px;
+}
+
 /* fonte do rotapé (by feeemeneses)*/
 .texto-especial {
   font-family: 'Agrave Pro', sans-serif;
