@@ -12,15 +12,28 @@
   </head>
 
   <body>
-    <button
-      id="music-toggle"
-      type="button"
-      aria-label="Tocar música"
-      aria-pressed="false"
-      title="Tocar música"
-    >
-      <ion-icon name="play"></ion-icon>
-    </button>
+    <div id="audio-controls">
+      <label class="sr-only" for="volume-control">Volume da música</label>
+      <input
+        id="volume-control"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.5"
+        aria-label="Volume da música"
+        title="Volume da música"
+      />
+      <button
+        id="music-toggle"
+        type="button"
+        aria-label="Tocar música"
+        aria-pressed="false"
+        title="Tocar música"
+      >
+        <ion-icon name="play"></ion-icon>
+      </button>
+    </div>
     <audio
       id="background-music"
       src="./assets/musictutu.mp3"
