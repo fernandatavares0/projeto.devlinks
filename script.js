@@ -28,12 +28,8 @@ function toggleMode() {
 const music = document.querySelector("#background-music");
 const musicToggle = document.querySelector("#music-toggle");
 const musicIcon = musicToggle.querySelector("ion-icon");
-const volumeControl = document.querySelector("#volume-control");
 
-music.volume = Number(volumeControl.value);
-volumeControl.addEventListener("input", () => {
-  music.volume = Number(volumeControl.value);
-});
+music.volume = 0.25;
 
 function updateMusicToggle() {
   const isPlaying = !music.paused;
